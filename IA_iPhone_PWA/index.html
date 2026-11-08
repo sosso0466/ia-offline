@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IA Locale">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>IA Locale</title>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">✦</div><div><b>IA Locale</b><small>Ton assistant personnel</small></div></div>
+    <span id="status" class="status">Stockage local</span>
+  </header>
+  <nav>
+    <button class="tab active" data-page="chat">Discussion</button>
+    <button class="tab" data-page="docs">Bibliothèque</button>
+    <button class="tab" data-page="backup">Données</button>
+  </nav>
+  <main>
+    <section id="page-chat" class="page active">
+      <div class="intro">
+        <span class="eyebrow">ESPACE PERSONNEL</span>
+        <h1>Bonjour 👋</h1>
+        <p>Cette première version conserve tes discussions sur cet iPhone. Importe tes documents dans Bibliothèque pour les consulter hors ligne.</p>
+      </div>
+      <div id="messages" class="messages">
+        <div class="empty">Aucune discussion pour le moment.<br>Écris un message pour commencer.</div>
+      </div>
+      <form id="chatForm" class="composer">
+        <textarea id="prompt" rows="1" placeholder="Écris ton message…" required></textarea>
+        <button class="send" aria-label="Envoyer">↑</button>
+      </form>
+      <p class="hint">Version de base : la génération par modèle IA local n'est pas encore intégrée.</p>
+    </section>
+
+    <section id="page-docs" class="page">
+      <div class="section-head"><div><span class="eyebrow">TES FICHIERS</span><h1>Bibliothèque</h1></div>
+        <label class="primary">＋ Importer<input id="fileInput" type="file" multiple accept=".txt,.md,.csv,.json,.html,.htm,.pdf,.docx,.zim" hidden></label>
+      </div>
+      <p class="muted">Les fichiers texte sont indexés dans le stockage de l'iPhone. Les PDF, DOCX et ZIM sont conservés dans cette version, mais leur lecture/indexation complète sera ajoutée ensuite.</p>
+      <input id="docSearch" class="search" placeholder="Rechercher dans tes documents…">
+      <div id="docList" class="doc-list"></div>
+      <div id="searchResults" class="results"></div>
+    </section>
+
+    <section id="page-backup" class="page">
+      <span class="eyebrow">TRANSFERT ET SÉCURITÉ</span><h1>Tes données</h1>
+      <div class="panel">
+        <h2>Exporter une sauvegarde</h2>
+        <p>Crée un fichier JSON contenant les conversations et les documents importés. Garde-le dans Fichiers ou iCloud Drive.</p>
+        <button id="exportBtn" class="primary wide">Exporter mes données</button>
+      </div>
+      <div class="panel">
+        <h2>Restaurer une sauvegarde</h2>
+        <p>Réimporte une sauvegarde créée avec cette application. Les données portant le même identifiant seront remplacées.</p>
+        <label class="secondary wide">Choisir une sauvegarde<input id="restoreInput" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <div class="panel warning">
+        <h2>À savoir</h2>
+        <p>Les données restent dans le navigateur de cet iPhone. Effacer les données du site ou supprimer l'application web peut les faire perdre : exporte régulièrement une sauvegarde.</p>
+      </div>
+      <p id="backupStatus" class="muted"></p>
+    </section>
+  </main>
+  <footer>IA Locale · prototype iPhone autonome · v0.1</footer>
+  <script src="app.js"></script>
+</body>
+</html>
